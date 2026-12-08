@@ -1,137 +1,32 @@
-# Project Title: Monte Carlo Integration and Analytical Comparison
+# Monte Carlo Integration
 
-## Task 1: Estimating the Area under \( f(x) = \sqrt{\sin^2(x) + 1} \) from \( x = 0 \) to \( x = 2 \)
+Three integrals estimated by Monte Carlo sampling and compared with SciPy's numerical integration (`quad`).
 
-### Part a: Plot the Function
-**Description:** Plot the function \( f(x) = \sqrt{\sin^2(x) + 1} \) from \( x = 0 \) to \( x = 2 \).
+## Notebooks
+| Notebook | Integral | Method |
+|---|---|---|
+| [`part1/q1.ipynb`](part1/q1.ipynb) | ∫₀² √(sin²x + 1) dx | Hit-or-miss ("darts") in a 2 × 2 rectangle |
+| [`part2/q2.ipynb`](part2/q2.ipynb) | ∫₂³ x³ dx | Hit-or-miss in a 1 × 27 rectangle |
+| [`part3/q3.ipynb`](part3/q3.ipynb) | ∫₂³ cos(x²) dx | Average of sampled function values |
 
-**Visualization Steps:**
-1. Create a range of x-values from 0 to 2.
-2. Compute the corresponding y-values using the function \( f(x) \).
-3. Plot the curve using a plotting library (e.g., matplotlib).
+Each notebook:
+1. Plots the function.
+2. Defines the Monte Carlo estimator.
+3. Runs it 1,000 times with 10,000 samples each and reports the mean and standard deviation.
+4. Computes the reference value with `quad`.
+5. Reports the percentage error.
 
-### Part b: Monte Carlo Estimate Function
-**Description:** Use the Monte Carlo technique to estimate the area under the curve.
+## Saved results
+| Part | Monte Carlo mean | Std. dev. | `quad` | Error |
+|---|---|---|---|---|
+| 1 | 2.50761 | 0.01879 | 2.50798 | 0.015% |
+| 2 | not saved (run the notebook) | | | |
+| 3 | 0.55999 | 0.00301 | 0.24140 | 132% |
 
-**Steps:**
-1. Define the range for x-values (0 to 2).
-2. Determine the maximum y-value over the range to set the bounds for the Monte Carlo simulation.
-3. Randomly generate points (darts) within the defined rectangle.
-4. Count the number of points that fall below the curve.
-5. Calculate the area as a fraction of points below the curve times the total area of the rectangle.
+**Known issue in part 3:** the estimator subtracts the negative samples from the positive ones, which computes ∫|cos(x²)| dx instead of the signed integral. That is why its error is large. Averaging all sampled values directly would give the signed integral.
 
-### Part c: Statistical Analysis of Monte Carlo Estimates
-**Description:** Define a function that calls the Monte Carlo estimate function 1000 times and computes the mean and standard deviation of the results.
-
-**Steps:**
-1. Initialize an empty list to store the results.
-2. Run the Monte Carlo simulation 1000 times, storing each result.
-3. Compute the mean and standard deviation of the results using statistical methods.
-
-### Part d: Analytical Integration
-**Description:** Calculate the exact area under the curve using analytical integration.
-
-**Steps:**
-1. Set up the integral \( \int_{0}^{2} \sqrt{\sin^2(x) + 1} \, dx \).
-2. Evaluate the integral using an integration tool or technique (e.g., symbolic computation).
-
-### Part e: Percentage Error Calculation
-**Description:** Find the percentage error between the analytical solution and the mean value from the Monte Carlo method.
-
-**Steps:**
-1. Compute the percentage error using the formula:
-   \[
-   \text{Percentage Error} = \left| \frac{\text{Analytical Solution} - \text{Monte Carlo Mean}}{\text{Analytical Solution}} \right| \times 100
-   \]
-
----
-
-## Task 2: Estimating the Area under \( f(x) = x^3 \) from \( x = 2 \) to \( x = 3 \)
-
-### Part a: Plot the Function
-**Description:** Plot the function \( f(x) = x^3 \) from \( x = 2 \) to \( x = 3 \).
-
-**Visualization Steps:**
-1. Create a range of x-values from 2 to 3.
-2. Compute the corresponding y-values using the function \( f(x) \).
-3. Plot the curve using a plotting library.
-
-### Part b: Monte Carlo Estimate Function
-**Description:** Use the Monte Carlo technique to estimate the area under the curve.
-
-**Steps:**
-1. Define the range for x-values (2 to 3).
-2. Determine the maximum y-value over the range to set the bounds for the Monte Carlo simulation.
-3. Randomly generate points (darts) within the defined rectangle.
-4. Count the number of points that fall below the curve.
-5. Calculate the area as a fraction of points below the curve times the total area of the rectangle.
-
-### Part c: Statistical Analysis of Monte Carlo Estimates
-**Description:** Define a function that calls the Monte Carlo estimate function 1000 times and computes the mean and standard deviation of the results.
-
-**Steps:**
-1. Initialize an empty list to store the results.
-2. Run the Monte Carlo simulation 1000 times, storing each result.
-3. Compute the mean and standard deviation of the results using statistical methods.
-
-### Part d: Analytical Integration
-**Description:** Calculate the exact area under the curve using analytical integration.
-
-**Steps:**
-1. Set up the integral \( \int_{2}^{3} x^3 \, dx \).
-2. Evaluate the integral using an integration tool or technique (e.g., symbolic computation).
-
-### Part e: Percentage Error Calculation
-**Description:** Find the percentage error between the analytical solution and the mean value from the Monte Carlo method.
-
-**Steps:**
-1. Compute the percentage error using the formula:
-   \[
-   \text{Percentage Error} = \left| \frac{\text{Analytical Solution} - \text{Monte Carlo Mean}}{\text{Analytical Solution}} \right| \times 100
-   \]
-
----
-
-## Task 3: Estimating \( \int_{2}^{3} \cos(x^2) \, dx \)
-
-### Part a: Plot the Function
-**Description:** Plot the function \( f(x) = \cos(x^2) \) from \( x = 2 \) to \( x = 3 \).
-
-**Visualization Steps:**
-1. Create a range of x-values from 2 to 3.
-2. Compute the corresponding y-values using the function \( f(x) \).
-3. Plot the curve using a plotting library.
-
-### Part b: Monte Carlo Estimate Function
-**Description:** Use the Monte Carlo technique to estimate the integral.
-
-**Steps:**
-1. Define the range for x-values (2 to 3).
-2. Determine the range of y-values to set the bounds for the Monte Carlo simulation, considering both positive and negative values.
-3. Randomly generate points (darts) within the defined rectangle.
-4. Count the number of points that fall above and below the curve separately.
-5. Calculate the integral by considering the areas above and below the x-axis appropriately.
-
-### Part c: Statistical Analysis of Monte Carlo Estimates
-**Description:** Define a function that calls the Monte Carlo estimate function 1000 times and computes the mean and standard deviation of the results.
-
-**Steps:**
-1. Initialize an empty list to store the results.
-2. Run the Monte Carlo simulation 1000 times, storing each result.
-3. Compute the mean and standard deviation of the results using statistical methods.
-
-### Part d: Analytical Integration
-**Description:** Calculate the exact integral using analytical integration.
-
-**Steps:**
-1. Set up the integral \( \int_{2}^{3} \cos(x^2) \, dx \).
-2. Evaluate the integral using an integration tool or technique (e.g., symbolic computation).
-
-### Part e: Percentage Error Calculation
-**Description:** Find the percentage error between the analytical solution and the mean value from the Monte Carlo method.
-
-**Steps:**
-1. Compute the percentage error using the formula:
-   \[
-   \text{Percentage Error} = \left| \frac{\text{Analytical Solution} - \text{Monte Carlo Mean}}{\text{Analytical Solution}} \right| \times 100
-   \]
+## Run
+```bash
+pip install numpy matplotlib scipy jupyter
+jupyter notebook
+```
